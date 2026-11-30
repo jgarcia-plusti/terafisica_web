@@ -5,8 +5,8 @@ const links = [['Servicios','#servicios'],['Método','#metodo'],['Equipo','#equi
 ---
 <header class="sticky top-0 z-40 border-b border-line bg-white/85 backdrop-blur">
   <div class="mx-auto flex max-w-6xl items-center justify-between gap-4 px-5 py-3">
-    <a href="/" class="flex items-center gap-2 font-display text-xl font-semibold text-olive-800" aria-label="Terafísica, inicio">
-      <img src="/favicon.svg" alt="" width="32" height="32" /> {site.name}
+    <a href={import.meta.env.BASE_URL} class="flex items-center gap-2 font-display text-xl font-semibold text-olive-800" aria-label="Terafísica, inicio">
+      <img src={`${import.meta.env.BASE_URL}/favicon.svg`} alt="" width="32" height="32" /> {site.name}
     </a>
     <nav aria-label="Principal" class="hidden gap-6 text-sm text-ink-muted md:flex">
       {links.map(([t, h]) => <a href={h} class="transition hover:text-olive-800">{t}</a>)}
