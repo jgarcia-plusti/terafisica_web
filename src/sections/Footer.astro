@@ -1,0 +1,15 @@
+---
+import { site } from '../config/site';
+---
+<footer class="bg-white py-10 pb-24 text-sm text-ink-muted md:pb-10">
+  <div class="mx-auto flex max-w-6xl flex-col gap-4 px-5 sm:flex-row sm:items-center sm:justify-between">
+    <p class="flex items-center gap-2 font-display text-lg text-olive-800"><img src="/favicon.svg" alt="" width="24" height="24" />{site.name}</p>
+    <nav aria-label="Pie" class="flex flex-wrap gap-5">
+      <a href="#servicios" class="hover:text-olive-800">Servicios</a>
+      <a href="#faq" class="hover:text-olive-800">Preguntas</a>
+      <a href={site.instagram} class="hover:text-olive-800" rel="noopener">Instagram</a>
+      <a href="#" class="hover:text-olive-800">Aviso de privacidad</a>
+    </nav>
+    <p>© {new Date().getFullYear()} Terafísica · Sitio demo</p>
+  </div>
+</footer>

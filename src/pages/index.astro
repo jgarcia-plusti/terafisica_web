@@ -1,0 +1,39 @@
+---
+import Base from '../layouts/Base.astro';
+import Header from '../sections/Header.astro';
+import Hero from '../sections/Hero.astro';
+import Servicios from '../sections/Servicios.astro';
+import Metodo from '../sections/Metodo.astro';
+import Equipo from '../sections/Equipo.astro';
+import Testimonios from '../sections/Testimonios.astro';
+import Faq from '../sections/Faq.astro';
+import Contacto from '../sections/Contacto.astro';
+import Footer from '../sections/Footer.astro';
+import Button from '../components/ui/Button.astro';
+---
+<Base>
+  <Header />
+  <main id="main">
+    <Hero />
+    <Servicios />
+    <Metodo />
+    <Equipo />
+    <Testimonios />
+    <Faq />
+    <Contacto />
+  </main>
+  <Footer />
+  <div class="fixed inset-x-4 bottom-4 z-40 sm:hidden"><Button class="w-full" label="Agenda tu cita por WhatsApp" /></div>
+  <script>
+    import { animate, inView, stagger } from 'motion';
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      document.querySelectorAll<HTMLElement>('[data-reveal]').forEach((el) => { el.style.opacity = '0'; });
+      document.querySelectorAll<HTMLElement>('[data-reveal]').forEach((el) => {
+        inView(el, () => {
+          animate(el, { opacity: [0, 1], transform: ['translateY(18px)', 'translateY(0)'] }, { duration: 0.6, ease: [0.22, 1, 0.36, 1] });
+        }, { margin: '0px 0px -10% 0px' });
+      });
+      animate('[data-float]', { transform: ['translateY(0)', 'translateY(-12px)'] }, { duration: 3.5, repeat: Infinity, repeatType: 'reverse', ease: 'easeInOut', delay: stagger(0.6) });
+    }
+  </script>
+</Base>

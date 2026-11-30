@@ -1,0 +1,24 @@
+---
+import { waLink } from '../config/site';
+const steps = [
+  ['Escuchamos tu historia', 'Entendemos qué te duele, desde cuándo y cómo afecta tu día.'],
+  ['Evaluamos tu movimiento', 'Revisamos postura, fuerza y movilidad para encontrar el origen del dolor.'],
+  ['Diseñamos tu plan', 'Te explicamos el tratamiento, los tiempos y qué esperar en cada etapa.'],
+  ['Te acompañamos hasta el alta', 'Ajustamos el plan contigo y te enseñamos ejercicios para mantener el resultado.'],
+];
+---
+<section id="metodo" class="bg-white py-20 md:py-28">
+  <div class="mx-auto max-w-6xl px-5">
+    <h2 class="max-w-2xl text-4xl font-semibold" data-reveal>Así será tu primera sesión</h2>
+    <ol class="mt-12 grid gap-8 md:grid-cols-4">
+      {steps.map(([t, d], i) => (
+        <li data-reveal class="relative border-t-2 border-olive-500 pt-5">
+          <span class="font-display text-5xl text-olive-500/40">{i + 1}</span>
+          <h3 class="mt-2 text-xl font-semibold">{t}</h3>
+          <p class="mt-2 text-ink-muted">{d}</p>
+        </li>
+      ))}
+    </ol>
+    <p class="mt-10"><a href={waLink} target="_blank" rel="noopener" class="font-medium text-olive-600 underline underline-offset-4 hover:text-olive-800">Reserva tu evaluación →</a></p>
+  </div>
+</section>

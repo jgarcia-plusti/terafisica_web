@@ -1,0 +1,23 @@
+---
+const team = [
+  ['Dra. Ana Morales', 'Fisioterapia ortopédica y terapia manual', 'Te explica cada ejercicio y por qué lo haces.'],
+  ['Lic. Diego Herrera', 'Fisioterapia deportiva', 'Te lleva de la lesión al entrenamiento con un plan progresivo.'],
+  ['Lic. Sofía Rangel', 'Readaptación postquirúrgica', 'Coordina tu recuperación con tu médico tratante.'],
+];
+---
+<section id="equipo" class="bg-surface py-20 md:py-28">
+  <div class="mx-auto max-w-6xl px-5">
+    <h2 class="max-w-2xl text-4xl font-semibold" data-reveal>Fisioterapeutas que te explican cada paso</h2>
+    <div class="mt-12 grid gap-6 md:grid-cols-3">
+      {team.map(([n, r, d]) => (
+        <article data-reveal class="rounded-xl bg-white p-6 shadow-soft">
+          <div class="mb-4 grid h-16 w-16 place-items-center rounded-full bg-surface-olive font-display text-2xl text-olive-800" aria-hidden="true">{n.split(' ').slice(-2).map((w) => w[0]).join('')}</div>
+          <h3 class="text-xl font-semibold">{n}</h3>
+          <p class="text-sm font-medium text-olive-600">{r}</p>
+          <p class="mt-2 text-ink-muted">{d}</p>
+        </article>
+      ))}
+    </div>
+    <p class="mt-6 text-sm text-ink-muted">Perfiles de demostración. Cédulas y experiencia: [DATO PENDIENTE].</p>
+  </div>
+</section>

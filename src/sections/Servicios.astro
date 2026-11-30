@@ -1,0 +1,29 @@
+---
+import { waLink } from '../config/site';
+const items = [
+  ['Rehabilitación funcional', 'Recupera fuerza y movilidad tras una lesión o un periodo de inactividad.'],
+  ['Fisioterapia deportiva', 'Vuelve a entrenar con un plan progresivo si te lesionaste corriendo, en el gimnasio o jugando.'],
+  ['Terapia manual', 'Técnicas con las manos para aliviar dolor de espalda, cuello y articulaciones.'],
+  ['Masaje terapéutico', 'Reduce la tensión muscular acumulada por el trabajo, el estrés o el deporte.'],
+  ['Electroterapia', 'Apoyo con corrientes para calmar el dolor y acelerar la recuperación del tejido.'],
+  ['Readaptación postquirúrgica', 'Acompañamiento después de cirugías de rodilla, hombro o columna, junto a tu médico.'],
+];
+---
+<section id="servicios" class="bg-surface py-20 md:py-28">
+  <div class="mx-auto max-w-6xl px-5">
+    <div class="max-w-2xl" data-reveal>
+      <h2 class="text-4xl font-semibold">Tratamientos para cada tipo de dolor</h2>
+      <p class="mt-3 text-lg text-ink-muted">Combinamos técnicas según lo que tu cuerpo necesita.</p>
+    </div>
+    <div class="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+      {items.map(([t, d], i) => (
+        <article data-reveal class:list={['group rounded-xl border border-line bg-white p-6 transition duration-200 hover:-translate-y-1 hover:shadow-soft', i === 0 && 'lg:col-span-2 bg-surface-olive border-transparent']}>
+          <span class="font-display text-sm text-olive-600">{String(i + 1).padStart(2, '0')}</span>
+          <h3 class="mt-2 text-2xl font-semibold">{t}</h3>
+          <p class="mt-2 text-ink-muted">{d}</p>
+        </article>
+      ))}
+    </div>
+    <p class="mt-8"><a href={waLink} target="_blank" rel="noopener" class="font-medium text-olive-600 underline underline-offset-4 hover:text-olive-800">Cuéntanos tu caso por WhatsApp →</a></p>
+  </div>
+</section>

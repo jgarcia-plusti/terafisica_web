@@ -1,0 +1,55 @@
+---
+import '../styles/global.css';
+import { site } from '../config/site';
+import { faqs } from '../config/faq';
+const title = `Fisioterapia en ${site.city} | Terafísica — Agenda tu cita`;
+const description = `Clínica de fisioterapia en ${site.city}: rehabilitación, terapia manual y fisioterapia deportiva con plan personalizado. Agenda por WhatsApp.`;
+const canonical = new URL('/', Astro.site).href;
+const ogImage = new URL('/og.svg', Astro.site).href;
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': ['MedicalClinic', 'Physiotherapy'],
+    name: site.name,
+    description,
+    url: canonical,
+    telephone: site.phoneDisplay,
+    email: site.email,
+    image: ogImage,
+    address: { '@type': 'PostalAddress', streetAddress: site.address, addressLocality: site.city },
+    medicalSpecialty: 'Physiotherapy',
+    availableService: ['Rehabilitación funcional', 'Fisioterapia deportiva', 'Terapia manual', 'Masaje terapéutico', 'Electroterapia', 'Readaptación postquirúrgica'].map((n) => ({ '@type': 'MedicalTherapy', name: n })),
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+  },
+];
+---
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#55622a" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="keywords" content={`fisioterapia en ${site.city}, clínica de fisioterapia, rehabilitación, fisioterapeuta deportivo, dolor de espalda, terapia manual, masaje terapéutico`} />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="es_MX" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="alternate" type="text/plain" href="/llms.txt" />
+    <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+  </head>
+  <body>
+    <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-full focus:bg-white focus:px-4 focus:py-2">Saltar al contenido</a>
+    <slot />
+  </body>
+</html>

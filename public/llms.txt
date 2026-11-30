@@ -1,0 +1,19 @@
+# Terafísica
+
+> Clínica de fisioterapia (demo). Rehabilitación, terapia manual y fisioterapia deportiva con plan personalizado. Citas por WhatsApp.
+
+## Servicios
+- Rehabilitación funcional
+- Fisioterapia deportiva
+- Terapia manual
+- Masaje terapéutico
+- Electroterapia
+- Readaptación postquirúrgica
+
+## Datos de contacto
+- Ubicación: [DATO PENDIENTE]
+- Horario: [DATO PENDIENTE]
+- Agendar: por WhatsApp desde el sitio web
+
+## Preguntas frecuentes
+Consulta la sección FAQ de la página principal (receta, duración, número de sesiones, deportistas, postquirúrgicos, precio y cómo agendar).

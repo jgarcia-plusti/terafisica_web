@@ -1,0 +1,10 @@
+---
+import { waLink, site } from '../../config/site';
+interface Props { class?: string; label?: string; }
+const { class: cls = '', label = site.ctaText } = Astro.props;
+---
+<a href={waLink} target="_blank" rel="noopener" data-cta
+   class:list={['inline-flex items-center justify-center gap-2 rounded-full bg-olive-600 px-6 py-3 text-base font-medium text-white shadow-soft transition duration-150 hover:bg-olive-800 active:scale-[0.97]', cls]}>
+  <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.4 8.4 0 0 1-12.4 7.4L3 20.5l1.700-5.400A8.500 8.500 0 1 1 21 11.500Z"/></svg>
+  <slot>{label}</slot>
+</a>

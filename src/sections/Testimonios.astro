@@ -1,0 +1,21 @@
+---
+const t = [
+  ['Llegué con dolor de espalda que no me dejaba trabajar. En pocas semanas volví a mi rutina.', 'Paciente demo, oficinista'],
+  ['Me lesioné la rodilla corriendo y me guiaron paso a paso hasta volver a entrenar.', 'Paciente demo, corredor'],
+  ['Después de mi cirugía de hombro me explicaron todo y me sentí acompañada.', 'Paciente demo, postquirúrgica'],
+];
+---
+<section id="testimonios" class="bg-white py-20 md:py-28">
+  <div class="mx-auto max-w-6xl px-5">
+    <h2 class="max-w-2xl text-4xl font-semibold" data-reveal>Lo que cuentan nuestros pacientes</h2>
+    <div class="mt-12 grid gap-6 md:grid-cols-3">
+      {t.map(([q, a]) => (
+        <figure data-reveal class="rounded-xl border border-line p-6">
+          <blockquote class="font-display text-xl leading-snug text-olive-800">“{q}”</blockquote>
+          <figcaption class="mt-4 text-sm text-ink-muted">{a}</figcaption>
+        </figure>
+      ))}
+    </div>
+    <p class="mt-6 text-sm text-ink-muted">Testimonios de demostración: reemplazar por reseñas reales antes de publicar.</p>
+  </div>
+</section>

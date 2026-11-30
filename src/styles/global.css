@@ -1,0 +1,29 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/fraunces';
+@import '@fontsource-variable/inter';
+
+@theme {
+  --color-bg: #ffffff;
+  --color-surface: #f6f7f1;
+  --color-surface-olive: #e7ead3;
+  --color-olive-500: #6b7a2f;
+  --color-olive-600: #55622a;
+  --color-olive-800: #3a441d;
+  --color-ink: #1f2414;
+  --color-ink-muted: #4f5640;
+  --color-line: #dde0cc;
+  --font-display: 'Fraunces Variable', Georgia, serif;
+  --font-sans: 'Inter Variable', system-ui, sans-serif;
+  --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
+  --shadow-soft: 0 8px 30px rgba(58, 68, 29, 0.08);
+}
+
+html { scroll-behavior: smooth; scroll-padding-top: 5rem; }
+body { background: var(--color-bg); color: var(--color-ink); font-family: var(--font-sans); line-height: 1.6; -webkit-tap-highlight-color: transparent; }
+h1, h2, h3 { font-family: var(--font-display); letter-spacing: -0.02em; color: var(--color-olive-800); line-height: 1.1; }
+:focus-visible { outline: 3px solid var(--color-olive-500); outline-offset: 3px; border-radius: 6px; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}
